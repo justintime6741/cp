@@ -3,305 +3,286 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I'm Sorry ❤️</title>
-    <link rel="icon" type="image/png" href="us.png">
+    <title>USSS</title>
+    <link rel="icon" type="image/png" href="dcc.png">
     <style>
-        body {
-            background-color: #ffe6ea;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-        }
-
-        .content-container {
-            position: relative;
-            z-index: 5;
-            background-color: rgba(255, 230, 234, 0.85);
-            padding: 30px;
-            border-radius: 20px;
-            max-width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        h1 {
-            color: #d6336c; 
-            font-size: 3.5em;
-            margin-bottom: 10px;
-        }
-
-        p {
-            color: #a61e4d;
-            font-size: 1.8em;
-            margin-top: 0;
-        }
-
-        .hearts {
-            font-size: 2.5em;
-            margin: 15px;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-
-        .btn-container {
-            margin-top: 30px;
-            display: flex;
-            gap: 20px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #btnYes, #btnNo {
-            font-size: 1.5em;
-            padding: 15px 40px;
-            border: none;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: background-color 0.2s, transform 0.1s;
-        }
-
-        #btnYes {
-            background-color: #ff758f;
-            color: white;
-            box-shadow: 0 5px 15px rgba(255, 117, 143, 0.4);
-            cursor: pointer;
-        }
-
-        #btnYes:hover {
-            background-color: #ff4d6d;
-            transform: scale(1.05);
-        }
-
-        #btnNo {
-            background-color: #f8f9fa;
-            color: #495057;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            position: relative;
-            display: inline-block;
-            cursor: default;
-            user-select: none;
-        }
-
-        #btnVideo {
-            display: none;
-            background-color: #74c0fc;
-            color: white;
-            margin-top: 20px;
-            font-size: 1.2em;
-            padding: 10px 25px;
-            box-shadow: 0 5px 12px rgba(116, 192, 252, 0.4);
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        #btnVideo:hover {
-            background-color: #228be6;
-        }
-
-        #videoWrapper {
-            display: none;
-            margin-top: 20px;
-            border-radius: 15px;
-            overflow: hidden;
-        }
-
-        #myVideo {
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        }
-
-        .memory-text {
-            font-size: 0.9em;
-            color: #a61e4d;
-            font-style: italic;
-            margin-top: 12px;
-        }
-
-        #successMessage {
-            display: none;
-            margin-top: 30px;
-            font-size: 2.5em;
-            color: #d6336c;
-            font-weight: bold;
-        }
-
-        #homeButton {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            width: 120px;
-            height: auto;
-            cursor: pointer;
-            z-index: 10;
-            transition: transform 0.2s;
-        }
-
-        #homeButton:hover {
-            transform: scale(1.1) rotate(-5deg);
-        }
-
-        #timer {
-            display: none;
-            margin-top: 25px;
-            font-size: 1.5em;
-            color: #a61e4d;
-            background: white;
-            padding: 15px 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(214, 51, 108, 0.1);
-            line-height: 1.6;
-        }
-
-        .scattered-img {
-            position: fixed;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.85;
+        body { margin: 0; overflow: hidden; background-color: #ffe5ec; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        canvas { display: block; }
+        #instructions {
+            position: absolute; top: 20px; width: 100%; text-align: center;
+            color: #ff4d6d; font-weight: bold; font-size: 1.2rem;
+            pointer-events: none; text-shadow: 0px 2px 4px rgba(255, 255, 255, 0.8); z-index: 10;
         }
     </style>
 </head>
 <body>
-
-    <img src="pasta.png" id="homeButton" onclick="resetSite()" alt="Home Reset" title="Reset Website">
-
-    <div class="content-container">
-        <h1>I'm sorry baby ☹️</h1>
-        <div class="hearts">💖💕💘💗💓💞💝</div>
-        
-        <div id="quizSection">
-            <p>Do you still love me?</p>
-            <div class="btn-container" id="buttons">
-                <button id="btnYes" onclick="sayYes()">Yes!</button>
-                <div id="btnNo" onmouseover="moveNo()">No</div>
-            </div>
-        </div>
-
-        <div id="successMessage">
-            Phew! I love you more! 🥰❤️❤️❤️
-        </div>
-
-        <div id="timer"></div>
-
-        <button id="btnVideo" onclick="showVideo()">Watch Our Video 🎬</button>
-        <div id="videoWrapper">
-            <video id="myVideo" width="320" height="240" controls>
-                <source src="041025.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <p class="memory-text">(can you believe we kissed for the first time later that day?)</p>
-        </div>
-    </div>
+    
+    <div id="instructions">Click and drag to look around! Click the doors to open! ❤️</div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 
     <script>
-        let timerInterval;
+        // 1. SCENE & CAMERA SETUP
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#ffe5ec');
+        scene.fog = new THREE.Fog('#ffe5ec', 10, 30);
 
-        window.onload = function() {
-            scatterImages('nailong.png', 67);
-            scatterImages('smiski.png', 67);
-        };
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(-6, 4, 8); 
 
-        function scatterImages(src, count) {
-            for (let i = 0; i < count; i++) {
-                const img = document.createElement('img');
-                img.src = src;
-                img.classList.add('scattered-img');
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        document.body.appendChild(renderer.domElement);
 
-                const size = Math.floor(Math.random() * 100) + 40;
-                img.style.width = size + 'px';
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.target.set(0, 2.5, 0); 
+        controls.maxPolarAngle = Math.PI / 2 + 0.05; 
+        controls.minDistance = 4;
+        controls.maxDistance = 15;
 
-                img.style.left = Math.random() * 90 + 'vw';
-                img.style.top = Math.random() * 90 + 'vh';
+        // 2. LIGHTING
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.7);
+        dirLight.position.set(5, 8, 5);
+        dirLight.castShadow = true;
+        scene.add(dirLight);
 
-                const rotation = Math.floor(Math.random() * 40) - 20;
-                img.style.transform = `rotate(${rotation}deg)`;
+        // 3. MATERIALS
+        const fridgeMat = new THREE.MeshStandardMaterial({ color: 0xf8f9fa, roughness: 0.15, metalness: 0.1 });
+        const insideMat = new THREE.MeshStandardMaterial({ color: 0xe6e4d8, roughness: 0.8 });
+        const handleMat = new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: 0.3, metalness: 0.8 });
+        const gasketMat = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.9 });
+        const mechanicalMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.7, metalness: 0.6 });
 
-                document.body.appendChild(img);
-            }
+        const fridgeGroup = new THREE.Group();
+        scene.add(fridgeGroup);
+
+        // 4. MAIN BODY (Divided into Freezer and Fridge)
+        const wallThickness = 0.1;
+        const width = 2.5, height = 5, depth = 2.5;
+        const freezerHeight = 1.5;
+        const fridgeHeight = height - freezerHeight - wallThickness;
+
+        // Walls
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(width, height, wallThickness), insideMat);
+        backWall.position.set(0, height/2, -depth/2 + wallThickness/2);
+        
+        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(wallThickness, height, depth), fridgeMat);
+        leftWall.position.set(-width/2 + wallThickness/2, height/2, 0);
+        
+        const rightWall = new THREE.Mesh(new THREE.BoxGeometry(wallThickness, height, depth), fridgeMat);
+        rightWall.position.set(width/2 - wallThickness/2, height/2, 0);
+        
+        const bottomWall = new THREE.Mesh(new THREE.BoxGeometry(width, wallThickness, depth), fridgeMat);
+        bottomWall.position.set(0, wallThickness/2, 0);
+
+        // Rounded top wall
+        const topWall = new THREE.Mesh(new THREE.RoundedBoxGeometry(width, wallThickness * 2, depth, 6, 0.15), fridgeMat);
+        topWall.position.set(0, height - wallThickness, 0);
+        
+        const divider = new THREE.Mesh(new THREE.BoxGeometry(width, wallThickness, depth), fridgeMat);
+        divider.position.set(0, fridgeHeight, 0);
+
+        fridgeGroup.add(backWall, leftWall, rightWall, topWall, bottomWall, divider);
+
+        // Shelves
+        const shelfGeo = new THREE.BoxGeometry(width - 0.2, 0.05, depth - 0.2);
+        const shelfMat = new THREE.MeshStandardMaterial({color: 0xd8f3dc, transparent: true, opacity: 0.8});
+        
+        for(let i = 1; i <= 3; i++) {
+            const shelf = new THREE.Mesh(shelfGeo, shelfMat);
+            shelf.position.set(0, (fridgeHeight / 4) * i, 0);
+            fridgeGroup.add(shelf);
         }
 
-        function moveNo() {
-            const btn = document.getElementById('btnNo');
-            const maxX = window.innerWidth - btn.clientWidth - 40;
-            const maxY = window.innerHeight - btn.clientHeight - 40;
+        // 5. DOORS & GASKETS
+        // Bottom Fridge Door
+        const fridgeHinge = new THREE.Group();
+        fridgeHinge.position.set(-width/2, fridgeHeight/2, depth/2); 
+        fridgeGroup.add(fridgeHinge);
 
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
+        const fridgeDoor = new THREE.Mesh(new THREE.RoundedBoxGeometry(width, fridgeHeight, wallThickness, 6, 0.05), fridgeMat);
+        fridgeDoor.position.set(width/2, 0, wallThickness/2);
+        
+        const fridgeGasket = new THREE.Mesh(new THREE.BoxGeometry(width - 0.1, fridgeHeight - 0.1, 0.05), gasketMat);
+        fridgeGasket.position.set(width/2, 0, -0.02);
+        fridgeHinge.add(fridgeDoor, fridgeGasket);
 
-            btn.style.position = 'fixed';
-            btn.style.left = randomX + 'px';
-            btn.style.top = randomY + 'px';
+        const mainHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 16), handleMat);
+        mainHandle.position.set(width - 0.2, 0, 0.15);
+        fridgeHinge.add(mainHandle);
+
+        // Top Freezer Door
+        const freezerHinge = new THREE.Group();
+        freezerHinge.position.set(-width/2, fridgeHeight + freezerHeight/2, depth/2);
+        fridgeGroup.add(freezerHinge);
+
+        const freezerDoor = new THREE.Mesh(new THREE.RoundedBoxGeometry(width, freezerHeight, wallThickness, 6, 0.15), fridgeMat);
+        freezerDoor.position.set(width/2, 0, wallThickness/2);
+        
+        const freezerGasket = new THREE.Mesh(new THREE.BoxGeometry(width - 0.1, freezerHeight - 0.1, 0.05), gasketMat);
+        freezerGasket.position.set(width/2, 0, -0.02);
+        freezerHinge.add(freezerDoor, freezerGasket);
+
+        const freezerHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.6, 16), handleMat);
+        freezerHandle.position.set(width - 0.2, 0, 0.15);
+        freezerHinge.add(freezerHandle);
+
+        // 6. MECHANICAL PARTS 
+        // Condenser Coils
+        for(let i = 0; i < 12; i++) {
+            const coil = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, width - 0.4), mechanicalMat);
+            coil.rotation.z = Math.PI / 2;
+            coil.position.set(0, 0.8 + (i * 0.3), -depth/2 - 0.05);
+            fridgeGroup.add(coil);
         }
+        // Compressor Tank
+        const compressor = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.6), mechanicalMat);
+        compressor.rotation.z = Math.PI / 2;
+        compressor.position.set(0.5, 0.4, -depth/2 + 0.2);
+        fridgeGroup.add(compressor);
 
-        function sayYes() {
-            document.getElementById('quizSection').style.display = 'none';
-            document.getElementById('successMessage').style.display = 'block';
-            document.getElementById('btnVideo').style.display = 'inline-block';
-            document.querySelector('.hearts').innerHTML = '❤️❤️❤️❤️❤️❤️❤️❤️❤️';
+        // 7. MAGNETS & POLAROIDS (Shifted Locations)
+        
+        // Added 'targetDoor' parameter so we can specify freezer vs fridge
+        function createMagnet(text, color, x, y, rotation, targetDoor) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64; canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = color;
+            ctx.font = 'bold 50px Comic Sans MS, sans-serif'; 
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(text, 32, 35);
+            const tex = new THREE.CanvasTexture(canvas);
+            const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
             
-            startCountup();
+            mesh.position.set(x, y, 0.11); 
+            mesh.rotation.z = rotation;
+            targetDoor.add(mesh); 
         }
+        
+        // Attached to the freezerHinge (The Top Door)
+        createMagnet('H', '#ff3366', 0.5, 0.2, -0.1, freezerHinge); 
+        createMagnet('U', '#33ccff', 0.8, 0.2, 0.1, freezerHinge);
+        createMagnet('N', '#ffcc00', 1.1, 0.2, -0.05, freezerHinge); 
+        createMagnet('G', '#33ff99', 1.4, 0.2, 0.15, freezerHinge);
+        createMagnet('R', '#ff9933', 1.7, 0.2, -0.1, freezerHinge); 
+        createMagnet('Y', '#cc66ff', 2.0, 0.2, 0.05, freezerHinge);
+        createMagnet('4', '#ff3366', 1.1, -0.3, -0.2, freezerHinge); 
+        createMagnet('U', '#33ccff', 1.5, -0.3, 0.1, freezerHinge);
 
-        function startCountup() {
-            const startDate = new Date('2025-09-28T19:00:00');
-            const timerElement = document.getElementById('timer');
-            timerElement.style.display = 'block';
-
-            clearInterval(timerInterval);
-
-            timerInterval = setInterval(function() {
-                const now = new Date();
-                const difference = now - startDate;
-
-                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-                timerElement.innerHTML = `We've been loving each other for:<br><strong>${days}d : ${hours}h : ${minutes}m : ${seconds}s</strong><br>since Sept 28, 2025 @ 7PM ✨`;
-            }, 1000);
-        }
-
-        function showVideo() {
-            const wrapper = document.getElementById('videoWrapper');
-            const video = document.getElementById('myVideo');
+        function createPolaroid(x, y, rotation, targetDoor) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 128; canvas.height = 150;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 128, 150);
+            ctx.fillStyle = '#cccccc'; ctx.fillRect(10, 10, 108, 108);
+            ctx.fillStyle = '#ff4d6d'; ctx.font = '40px Arial'; ctx.fillText('❤️', 40, 75);
+            const tex = new THREE.CanvasTexture(canvas);
+            const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.95), new THREE.MeshBasicMaterial({ map: tex }));
             
-            wrapper.style.display = 'block';
-            video.play();
+            mesh.position.set(x, y, 0.11); 
+            mesh.rotation.z = rotation;
+            targetDoor.add(mesh);
+        }
+        
+        // Attached to the fridgeHinge and moved upwards (Y-coordinates increased)
+        createPolaroid(0.8, 0.8, -0.1, fridgeHinge); 
+        createPolaroid(1.7, 0.5, 0.15, fridgeHinge);
+
+        // --- THE ULTIMATE SNACK LOADER ---
+        const textureLoader = new THREE.TextureLoader();
+
+        // This function handles all the math and 3D setup for you!
+        function addFoodItem(fileName, shelf, xOffset, width, height) {
+            textureLoader.load(fileName, function(texture) {
+                const foodMat = new THREE.MeshBasicMaterial({ 
+                    map: texture, 
+                    transparent: true,
+                    side: THREE.DoubleSide 
+                });
+                
+                const foodGeo = new THREE.PlaneGeometry(width, height);
+                const foodMesh = new THREE.Mesh(foodGeo, foodMat);
+                
+                // Automatically find the exact height of each shelf
+                let yPos = 0.15; // Default: Fridge floor
+                if (shelf === 0) yPos = 0.01;
+                if (shelf === 1) yPos = 0.75;
+                if (shelf === 2) yPos = 1.6;
+                if (shelf === 3) yPos = 2.455;
+                if (shelf === "freezer") yPos = 3.65; // Puts it inside the top freezer!
+                
+                // Adjust Y slightly so the bottom of the image rests perfectly flat on the shelf
+                yPos += height / 2;
+                
+                // Position the item (X = left/right, Y = shelf height, Z = front/back depth)
+                foodMesh.position.set(xOffset, yPos, 0.2);
+                
+                // Add it to the fridge group
+                fridgeGroup.add(foodMesh);
+            });
         }
 
-        function resetSite() {
-            clearInterval(timerInterval);
-            
-            const video = document.getElementById('myVideo');
-            video.pause();
-            video.currentTime = 0;
+        // --- YOUR GROCERY LIST (Add your items here!) ---
+        // Syntax: addFoodItem('filename.png', shelfNumber, left/right, width, height);
+        
+        addFoodItem('mollytea.png', 0, -0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, left
+        addFoodItem('mollytea.png', 0, 0, 0.5, 1); // Our favorite Molly Tea on Shelf 1, centered
+        addFoodItem('mollytea.png', 0, 0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, right
+        addFoodItem('mollytea.png', 1, -0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, left
+        addFoodItem('mollytea.png', 1, 0, 0.5, 1); // Our favorite Molly Tea on Shelf 1, centered
+        addFoodItem('mollytea.png', 1, 0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, right
+        addFoodItem('mollytea.png', 2, -0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, left
+        addFoodItem('mollytea.png', 2, 0, 0.5, 1); // Our favorite Molly Tea on Shelf 1, centered
+        addFoodItem('mollytea.png', 2, 0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, right
+        addFoodItem('mollytea.png', 3, -0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, left
+        addFoodItem('mollytea.png', 3, 0, 0.5, 1); // Our favorite Molly Tea on Shelf 1, centered
+        addFoodItem('mollytea.png', 3, 0.5, 0.5, 1); // Our favorite Molly Tea on Shelf 1, right
 
-            document.getElementById('quizSection').style.display = 'block';
-            document.getElementById('successMessage').style.display = 'none';
-            document.getElementById('timer').style.display = 'none';
-            document.getElementById('btnVideo').style.display = 'none';
-            document.getElementById('videoWrapper').style.display = 'none';
-            
-            const btnNo = document.getElementById('btnNo');
-            btnNo.style.position = 'relative';
-            btnNo.style.left = 'auto';
-            btnNo.style.top = 'auto';
+        // 8. FLOOR
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(50, 50), new THREE.MeshStandardMaterial({ color: 0xffe5ec }));
+        floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+        scene.add(floor);
 
-            document.querySelector('.hearts').innerHTML = '💖💕💘💗💓💞💝';
+        // 9. INTERACTION (Independent Doors)
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let isFridgeOpen = false, isFreezerOpen = false;
+
+        window.addEventListener('click', (event) => {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+            
+            // Check Fridge Door
+            if (raycaster.intersectObject(fridgeDoor).length > 0) isFridgeOpen = !isFridgeOpen;
+            // Check Freezer Door
+            if (raycaster.intersectObject(freezerDoor).length > 0) isFreezerOpen = !isFreezerOpen;
+        });
+
+        // 10. ANIMATION LOOP
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+
+            // Swing doors independently
+            fridgeHinge.rotation.y += ((isFridgeOpen ? -Math.PI * 0.65 : 0) - fridgeHinge.rotation.y) * 0.05;
+            freezerHinge.rotation.y += ((isFreezerOpen ? -Math.PI * 0.65 : 0) - freezerHinge.rotation.y) * 0.05;
+
+            renderer.render(scene, camera);
         }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
     </script>
 </body>
 </html>
