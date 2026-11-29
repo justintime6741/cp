@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 16th Birthday!</title>
+  <!-- Tab Icon (Favicon) -->
+  <link rel="icon" type="image/jpeg" href="images/15.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- STAGE 1: RAINBOW SCRATCH PAPER -->
+  <div id="scratch-stage" class="stage active">
+    <div class="scratch-header">
+      <h1 id="scratch-instruction">Draw a heart on the scratch paper to enter!</h1>
+      <p id="scratch-sub">Make it nice and clear ❤️</p>
+      <button id="reset-scratch-btn" class="small-btn">Reset Paper</button>
+    </div>
+    <div id="canvas-wrapper">
+      <canvas id="scratch-canvas"></canvas>
+    </div>
+    <div id="progress-bar-container" class="hidden">
+      <div id="progress-bar"></div>
+      <span id="progress-text">0% Scratched</span>
+    </div>
+  </div>
+
+  <!-- STAGE 2: THE HALLWAY -->
+  <div id="hallway-stage" class="stage">
+    <div class="hallway-perspective">
+      <div class="ceiling"></div>
+      <div class="floor"></div>
+      
+      <!-- Left Wall Doors -->
+      <div class="wall left-wall">
+        <div class="door side-door" data-room="silly">
+          <div class="door-knob"></div>
+          <span class="door-badge" id="badge-silly"></span>
+        </div>
+        <div class="door side-door" data-room="us">
+          <div class="door-knob"></div>
+          <span class="door-badge" id="badge-us"></span>
+        </div>
+      </div>
+
+      <!-- End Wall (Kitchen + Family Photo) -->
+      <div class="end-wall">
+        <div class="hallway-family-frame" id="family-photo-frame" title="Click to zoom">
+          <img src="images/14.jpg" alt="Family Photo">
+        </div>
+        <div class="door kitchen-door" id="kitchen-door">
+          <div class="door-sign">KITCHEN</div>
+          <div class="door-knob"></div>
+        </div>
+      </div>
+
+      <!-- Right Wall Doors -->
+      <div class="wall right-wall">
+        <div class="door side-door" data-room="young">
+          <div class="door-knob"></div>
+          <span class="door-badge" id="badge-young"></span>
+        </div>
+        <div class="door side-door" data-room="silliest">
+          <div class="door-knob"></div>
+          <span class="door-badge" id="badge-silliest"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IPHONE IMESSAGE INTRO OVERLAY (Blocks doors until chat finishes) -->
+    <div id="iphone-intro-overlay" class="iphone-overlay hidden">
+      <div class="iphone-device">
+        <div class="iphone-dynamic-island"></div>
+        
+        <!-- iMessage Header -->
+        <div class="imessage-header">
+          <div class="imessage-back">‹ 12</div>
+          <div class="imessage-contact">
+            <img src="images/40.jpg" alt="Banh Bao" class="contact-avatar">
+            <span class="contact-name">Banh Bao ›</span>
+          </div>
+          <div class="imessage-video">📹</div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="imessage-body" class="imessage-body">
+          <div class="chat-timestamp">Yesterday 8:42 PM</div>
+          <div class="msg-bubble msg-grey">did you finish your homework yet</div>
+          <div class="msg-bubble msg-blue">no im literally procrastinating so hard rn</div>
+          <div class="msg-bubble msg-grey">classic 😭 go sleep soon</div>
+          <div class="chat-timestamp">Today 4:15 PM</div>
+          <div class="msg-bubble msg-blue">on my way back!!</div>
+        </div>
+
+        <!-- Reply Options Area -->
+        <div id="imessage-choices" class="imessage-choices"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: MEMORY ROOMS -->
+  <div id="room-stage" class="stage pink-wallpaper">
+    <button id="back-to-hallway-btn" class="img-nav-btn" title="Back to Hallway">
+      <img src="images/20.png" alt="Back to Hallway">
+    </button>
+    <h2 id="room-title" class="room-header-title"></h2>
+    
+    <div class="room-interior">
+      <!-- Retro TV displaying one of the room's photos -->
+      <div class="tv-stand-area">
+        <div class="retro-tv">
+          <div class="tv-antenna"></div>
+          <div class="tv-screen">
+            <img id="tv-image" src="" alt="TV Memory" class="clickable-photo">
+            <div class="tv-glare"></div>
+          </div>
+          <div class="tv-dials">
+            <div class="dial"></div>
+            <div class="dial"></div>
+          </div>
+        </div>
+        <div class="tv-table"></div>
+      </div>
+
+      <!-- Wall Posters Gallery -->
+      <div id="posters-wall" class="posters-wall"></div>
+    </div>
+  </div>
+
+  <!-- STAGE 4: THE KITCHEN (16TH BIRTHDAY SURPRISE) -->
+  <div id="kitchen-stage" class="stage pink-wallpaper">
+    <button id="kitchen-back-btn" class="img-nav-btn" title="Back to Hallway">
+      <img src="images/20.png" alt="Back to Hallway">
+    </button>
+    
+    <!-- Streamers -->
+    <div class="streamers-banner">
+      <span>🎉 HAPPY BIRTHDAY! 🎉 HAPPY BIRTHDAY! 🎉 HAPPY BIRTHDAY! 🎉</span>
+    </div>
+
+    <!-- Big Balloons -->
+    <div class="balloons-container">
+      <div class="balloon" style="--c:#ff6b8b;">H</div>
+      <div class="balloon" style="--c:#ffb347;">A</div>
+      <div class="balloon" style="--c:#fdfd96;">P</div>
+      <div class="balloon" style="--c:#77dd77;">P</div>
+      <div class="balloon" style="--c:#aec6cf;">Y</div>
+      <div class="balloon-spacer"></div>
+      <div class="balloon" style="--c:#cb99c9;">1</div>
+      <div class="balloon" style="--c:#ff6b8b;">6</div>
+      <div class="balloon" style="--c:#ffb347;">T</div>
+      <div class="balloon" style="--c:#77dd77;">H</div>
+    </div>
+
+    <!-- Interactive Fridge -->
+    <div class="kitchen-scene">
+      <div id="fridge" class="fridge">
+        <div class="fridge-inside">
+          <img src="images/MJSC.png" alt="Birthday Surprise" class="mjsc-photo">
+        </div>
+        <div class="fridge-door" id="fridge-door">
+          <div class="fridge-handle"></div>
+          <div class="fridge-magnet">
+            Since I know these are your favourite...
+            <br><small>(Click to open!)</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARNING MODAL BEFORE ENTERING ROOMS -->
+  <div id="warning-modal" class="modal-overlay hidden">
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <p id="warning-message"></p>
+      <div class="warning-actions">
+        <button id="cancel-enter-btn" class="secondary-btn">Go Back</button>
+        <button id="confirm-enter-btn" class="primary-btn">Enter Room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE ZOOM LIGHTBOX -->
+  <div id="photo-modal" class="modal-overlay hidden">
+    <div class="photo-zoom-box">
+      <img id="zoomed-photo" src="" alt="Zoomed Memory">
+      <button id="close-zoom-btn" class="primary-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- PHONE NOTIFICATION POPUP -->
+  <div id="phone-notification" class="phone-notif hidden">
+    <div class="phone-notch"></div>
+    <div class="notif-header">
+      <div class="notif-sender-info">
+        <img src="images/40.jpg" alt="Banh Bao" class="notif-avatar">
+        <span class="notif-app">Banh Bao</span>
+      </div>
+      <span class="notif-time">now</span>
+    </div>
+    <p id="phone-notif-text" class="notif-body"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
